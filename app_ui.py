@@ -22,7 +22,7 @@ def extract_text_from_pdf(file):
         if page_text.strip():
             text += page_text
         else:
-            # 🔥 OCR fallback (for scanned PDFs)
+            #  OCR fallback (for scanned PDFs)
             pix = page.get_pixmap()
             img = Image.open(io.BytesIO(pix.tobytes()))
             text += pytesseract.image_to_string(img)
@@ -64,7 +64,7 @@ def extract_keywords(text):
 
 st.set_page_config(page_title="Resume Analyzer", layout="centered")
 
-st.title("🧾 Resume Analyzer")
+st.title("Resume Analyzer")
 st.write("Upload your resume (TXT or PDF, 20KB - 700KB)")
 
 uploaded_file = st.file_uploader("Upload Resume", type=["txt", "pdf"])
@@ -75,10 +75,10 @@ if uploaded_file is not None:
     file_size_kb = uploaded_file.size / 1024
 
     if file_size_kb < 20 or file_size_kb > 700:
-        st.error("❌ File size must be between 20KB and 700KB")
+        st.error(" File size must be between 20KB and 700KB")
 
     else:
-        st.success(f"✅ File uploaded! Size: {round(file_size_kb, 2)} KB")
+        st.success(f" File uploaded! Size: {round(file_size_kb, 2)} KB")
 
         # -------- READ FILE --------
         if uploaded_file.type == "application/pdf":
@@ -87,23 +87,23 @@ if uploaded_file is not None:
             text = uploaded_file.read().decode("utf-8")
 
         # -------- DEBUG --------
-        st.write("🔍 Text Length:", len(text))
+        st.write(" Text Length:", len(text))
 
         if len(text) == 0:
-            st.error("❌ No readable text found even after OCR.")
+            st.error(" No readable text found even after OCR.")
         else:
             # -------- OUTPUT --------
             st.markdown("---")
-            st.subheader("📊 Extracted Information")
+            st.subheader(" Extracted Information")
 
-            st.markdown("### 📧 Email")
+            st.markdown("###  Email")
             st.write(extract_email(text) or "Not found")
 
-            st.markdown("### 📱 Phone")
+            st.markdown("###  Phone")
             st.write(extract_phone(text) or "Not found")
 
-            st.markdown("### 🛠 Skills")
+            st.markdown("### Skills")
             st.write(extract_skills(text) or "Not found")
 
-            st.markdown("### 🔑 Keywords")
+            st.markdown("### Keywords")
             st.write(extract_keywords(text) or "Not found")
